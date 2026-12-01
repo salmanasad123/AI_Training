@@ -1,0 +1,18 @@
+# Microsoft Agent Framework - core runtime (Agent, tools, sessions, context providers,
+# middleware, skills, workflows, checkpointing, observability hooks)
+agent-framework-core==1.26.0
+# Ollama connector for MAF (pre-release package - exact pin is required)
+agent-framework-ollama==1.0.0b261112
+# OpenAI-compatible connector for MAF (used to talk to OpenRouter)
+agent-framework-openai==1.18.2
+# High-level multi-agent orchestration builders (SequentialBuilder, ConcurrentBuilder, ...)
+agent-framework-orchestrations==1.4.2
+# Official Ollama Python client (used by the MAF connector and by 00_check_setup.py)
+ollama==0.6.3
+# Data validation / structured outputs
+pydantic==2.14.4
+# Explicit .env loading (MAF does NOT auto-load .env files)
+python-dotenv==1.2.4
+# OpenTelemetry SDK + OTLP/HTTP exporter (Day 2 observability demo)
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2

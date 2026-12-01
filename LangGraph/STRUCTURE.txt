@@ -1,0 +1,232 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║               LangGraph Day 1 - Workshop Structure                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📁 LangGraph/
+│
+├─ 🚀 START HERE
+│  ├─ QUICK_START.md ................. 5-minute setup guide (read this first!)
+│  └─ README.md ...................... Comprehensive overview
+│
+├─ 📚 DOCUMENTATION (Read in this order)
+│  ├─ INDEX.md ....................... Complete file index
+│  ├─ commands.md .................... Step-by-step setup & troubleshooting
+│  └─ summary.md ..................... Detailed descriptions of each demo
+│
+├─ 🐍 PYTHON DEMOS (Run in this order)
+│  │
+│  ├─ 01_basic_linear_chain.py ....... Demo 1: Why LangGraph?
+│  │   └─ Concepts: LCEL limitations, manual loops, state fragmentation
+│  │   └─ Duration: 2 minutes
+│  │   └─ No LLM calls (educational)
+│  │
+│  ├─ 02_state_and_primitives.py ..... Demo 2: State, Nodes, Reducers
+│  │   └─ Concepts: TypedDict, nodes, reducers, operator.add
+│  │   └─ Duration: 2 minutes
+│  │   └─ No LLM calls (educational)
+│  │
+│  ├─ 03_first_langgraph_simple.py ... Demo 3: Your First LangGraph
+│  │   └─ Concepts: StateGraph, add_node, add_edge, compile, invoke
+│  │   └─ Duration: 1 minute
+│  │   └─ No LLM calls (mock data)
+│  │
+│  ├─ 04_conditional_edges_and_loops.py . Demo 4: Loops & Routing
+│  │   └─ Concepts: Router functions, conditional edges, self-correction
+│  │   └─ Duration: 2 minutes
+│  │   └─ No LLM calls (mock data)
+│  │
+│  ├─ 05_react_agent_simple.py ....... Demo 5: ReAct Agent
+│  │   └─ Concepts: Tools, MessagesState, ToolNode, tools_condition
+│  │   └─ Duration: 2 minutes
+│  │   └─ Calls Ollama (uses mock fallback)
+│  │   └─ Prerequisite: ollama pull gemma4:latest
+│  │
+│  └─ 06_streaming_and_observability.py . Demo 6: Streaming & Monitoring
+│      └─ Concepts: .stream(), stream_mode, Mermaid visualization
+│      └─ Duration: 2 minutes
+│      └─ No LLM calls (mock data)
+│
+├─ 🔧 CONFIGURATION
+│  └─ requirements.txt ............... Python dependencies (pip install -r)
+│
+└─ 📋 WORKSPACE (Created by setup)
+   ├─ venv/ .......................... Virtual environment (created by you)
+   │  ├─ bin/ ........................ Python executables
+   │  └─ lib/ ........................ Installed packages
+   └─ [other files] .................. Generated during demos
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         QUICK SETUP COMMANDS                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1️⃣  CREATE ENVIRONMENT
+    $ cd /Users/mparekh/Documents/workspace/2026-AI-Accelerator-B2/LangGraph
+    $ python3 -m venv venv
+    $ source venv/bin/activate    # macOS/Linux
+    $ .\venv\Scripts\activate     # Windows
+
+2️⃣  INSTALL DEPENDENCIES
+    $ pip install -r requirements.txt
+
+3️⃣  RUN DEMOS (Choose one or run all)
+    $ python 01_basic_linear_chain.py          # Why LangGraph?
+    $ python 02_state_and_primitives.py        # Core primitives
+    $ python 03_first_langgraph_simple.py      # First graph
+    $ python 04_conditional_edges_and_loops.py # Loops
+    $ python 05_react_agent_simple.py          # Agent (needs Ollama)
+    $ python 06_streaming_and_observability.py # Monitoring
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         WHAT EACH DEMO TEACHES                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Demo 1: Problem
+  "LCEL chains can't loop. Here's why we need LangGraph."
+  
+  LCEL:    [ A ] → [ B ] → [ C ] → END  (one-way, can't go back)
+  Problem: What if validation fails? → Manual retry loops (messy!)
+
+Demo 2: Solution (The Parts)
+  "Every LangGraph has three primitives: State, Nodes, Edges"
+  
+  State:   Shared whiteboard (TypedDict)
+  Nodes:   Functions that work on State
+  Edges:   Connections between nodes
+
+Demo 3: Put It Together
+  "Build a simple linear graph"
+  
+  START → [draft node] → [validate node] → END
+  Using: StateGraph, add_node, add_edge, compile
+
+Demo 4: Make It Smart
+  "Add loops and conditional routing"
+  
+  START → [draft] → [validate] → [router]
+                                    ├─ → [draft] (loop)
+                                    └─ → END
+
+Demo 5: Make It Autonomous
+  "Build a tool-using ReAct agent"
+  
+  START → [agent] → [check tools?] → [execute tools] → [agent]
+                            └─ → END (done)
+
+Demo 6: Monitor & Debug
+  "Watch execution in real-time"
+  
+  .invoke()  - Wait for complete result
+  .stream()  - Get updates as they happen
+  
+  stream_mode="updates" - See what changed
+  stream_mode="values"  - See complete state
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         FILE SIZES & COMPLEXITY                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Complexity Scale: ■ (easy) ■■ (moderate) ■■■ (advanced)
+
+01_basic_linear_chain.py          8.1K    ■       (conceptual only)
+02_state_and_primitives.py        14K     ■       (conceptual)
+03_first_langgraph_simple.py      12K     ■■      (simple graph)
+04_conditional_edges_and_loops.py 13K     ■■      (loops added)
+05_react_agent_simple.py          16K     ■■■     (agent + tools)
+06_streaming_and_observability.py 14K     ■■      (monitoring)
+
+Total Code: 77 KB across 6 demos
+Total Docs: 37 KB of guides and references
+Total Time: 70 minutes of learning
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         TYPICAL WORKFLOW                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+HOUR 1: Setup & Learn (Demos 1-4)
+  ├─ Setup environment (5 min)
+  ├─ Run Demo 1 (2 min) - Understand problem
+  ├─ Run Demo 2 (2 min) - Learn primitives
+  ├─ Run Demo 3 (1 min) - Build first graph
+  ├─ Run Demo 4 (2 min) - Add loops
+  └─ Review code (10 min) - Read comments
+
+HOUR 2: Advanced (Demos 5-6)
+  ├─ Setup Ollama (optional, 2 min)
+  ├─ Run Demo 5 (5 min) - Build agent
+  ├─ Run Demo 6 (2 min) - Monitor execution
+  ├─ Experiment (20 min) - Modify and test
+  └─ Review slides (5 min) - Reinforce learning
+
+TOTAL: ~70 minutes of productive learning
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         KEY CONCEPTS MATRIX                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Concept              Demo  Explanation
+─────────────────────────────────────────────────────────────────────────
+DAG (one-way)        1     LCEL chains flow in one direction
+Cycle (loop)         1     LangGraph adds the ability to loop
+State                2,3   Shared whiteboard (TypedDict)
+Node                 2,3   Worker function (state → dict)
+Edge                 3     Connection between nodes
+Reducer              2     Controls how data merges
+START/END            3     Virtual nodes
+add_node()           3     Register a node
+add_edge()           3     Connect two nodes
+compile()            3     Make it executable
+Conditional Edge     4     Dynamic routing (if/else)
+Router               4     Function that picks next node
+Retry Loop           4     Self-correcting loop
+retry_count          4     Soft safety limit
+recursion_limit      4     Hard safety limit
+@tool                5     Define tool function
+bind_tools()         5     Give LLM access to tools
+MessagesState        5     Built-in chat state
+ToolNode             5     Automatic tool execution
+tools_condition      5     Standard tool router
+.invoke()            6     Wait for final result
+.stream()            6     Get updates as they happen
+stream_mode          6     What information to send
+Mermaid              6     Visualize graph structure
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         NEXT STEPS                                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ Completed Day 1? Now:
+
+1. REVIEW
+   - Read all code comments thoroughly
+   - Re-read the slide deck
+   - Review terminal outputs
+
+2. EXPERIMENT
+   - Modify each demo
+   - Change variable names
+   - Adjust logic
+   - Re-run to see effects
+
+3. COMBINE
+   - Merge patterns from different demos
+   - Add loops to agent
+   - Stream a self-correcting loop
+
+4. BUILD
+   - Create your own graph
+   - Apply to your use case
+   - Solve a real problem
+
+5. PREPARE FOR DAY 2
+   - Persistence & Memory
+   - Human-in-the-Loop Approval
+   - Multi-Agent Architectures
+
+╔════════════════════════════════════════════════════════════════════════════╗
+
+Happy Learning! 🚀
+
+For questions or issues, see commands.md → Troubleshooting
+For more details, see summary.md
+For quick start, see QUICK_START.md
+

@@ -1,0 +1,22 @@
+# LangGraph Day 1 - Fundamentals
+# =============================
+# These are the essential packages needed to run all demos
+
+# Core LLM and Chain Framework
+langchain-core>=0.2.0
+langchain>=0.2.0
+
+# LangGraph - Main framework for this course
+langgraph>=0.1.0
+
+# LangChain integrations
+langchain-ollama>=0.1.0
+
+# For console graph visualization
+grandalf>=0.8
+
+# For other visualization methods (optional)
+# graphviz>=0.20.0
+
+# For better terminal output (optional)
+# colorama>=0.4.6
